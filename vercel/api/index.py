@@ -359,7 +359,7 @@ class handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         route = urlparse(self.path).path
-        if route == "/api/health":
+        if route in {"/api/health", "/api/index"}:
             self._send_json(200, {"status": "ok", "model_version": MODEL.get("version")})
             return
         files = {"/": "index.html", "/index.html": "index.html", "/styles.css": "styles.css", "/app.js": "app.js"}

@@ -59,3 +59,9 @@ def test_model_artifact_is_compact_and_documented():
     assert artifact["metrics"]["progress_r2"] > .45
     assert path.stat().st_size < 1_500_000
 
+
+def test_vercel_routes_plan_and_health_to_function():
+    config = json.loads((ROOT / "vercel" / "vercel.json").read_text(encoding="utf-8"))
+    routes = {(item["source"], item["destination"]) for item in config["rewrites"]}
+    assert ("/api/plan", "/api/index") in routes
+    assert ("/api/health", "/api/index") in routes
