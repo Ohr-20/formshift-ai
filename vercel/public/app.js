@@ -3,6 +3,22 @@ const results = document.querySelector('#results');
 const minutes = form.elements.minutes;
 const minutesOutput = document.querySelector('#minutes-output');
 const errorBox = document.querySelector('#form-error');
+const themeToggle = document.querySelector('#theme-toggle');
+
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeToggle.textContent = dark ? '☀' : '☾';
+  themeToggle.setAttribute('aria-label', dark ? 'Use light mode' : 'Use dark mode');
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0b0e0a' : '#f3f1e9';
+}
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('formshift-theme', next);
+  syncTheme();
+});
+syncTheme();
 
 minutes.addEventListener('input', () => { minutesOutput.value = minutes.value; });
 document.querySelector('#edit-plan').addEventListener('click', () => {
@@ -69,4 +85,3 @@ form.addEventListener('submit', async (event) => {
     button.querySelector('b').textContent = 'Generate my adaptive system ↗';
   }
 });
-
