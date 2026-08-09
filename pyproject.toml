@@ -1,0 +1,10 @@
+[project]
+name = "formshift-ai"
+version = "1.0.0"
+description = "Counterfactual fitness and nutrition planning with adaptive ML"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "vercel"]
+testpaths = ["tests"]
+

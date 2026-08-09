@@ -1,0 +1,10 @@
+{
+  "rows": 12000,
+  "train_rows": 9600,
+  "test_rows": 2400,
+  "progress_mae": 5.304,
+  "progress_r2": 0.587,
+  "adherence_roc_auc": 0.695,
+  "adherence_accuracy": 0.65,
+  "split": "chronological 80/20 by simulated week index"
+}

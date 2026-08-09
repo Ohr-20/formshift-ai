@@ -1,0 +1,12 @@
+{
+  "rows": 12000,
+  "columns": 24,
+  "missing_cells": 0,
+  "duplicate_rows": 0,
+  "high_adherence_rate": 0.5626,
+  "mean_progress_score": 52.75,
+  "age_range": [
+    18,
+    65
+  ]
+}

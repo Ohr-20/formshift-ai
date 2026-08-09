@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FormShift AI compares counterfactual training weeks and builds an adaptive exercise and nutrition strategy around your real constraints.">
+  <title>FormShift AI — your week, intelligently shaped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="nav shell">
+    <a class="brand" href="#top" aria-label="FormShift home"><span>FORM</span><i>//</i>SHIFT</a>
+    <div class="status"><b></b> ML engine online</div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="eyebrow">Adaptive performance intelligence</div>
+      <h1>Your best plan isn't<br><em>the hardest one.</em></h1>
+      <p class="lede">FormShift simulates 24 possible training weeks, predicts which one you’ll actually complete, then shapes every workout and meal around your recovery, schedule, location, and equipment.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#planner">Shape my week <span>↘</span></a>
+        <div class="proof"><strong>2 ML models</strong><small>progress + adherence</small></div>
+        <div class="proof"><strong>24 scenarios</strong><small>ranked in real time</small></div>
+      </div>
+      <div class="signal-card" aria-hidden="true">
+        <div class="signal-head"><span>WEEK SIGNAL / LIVE</span><span>01</span></div>
+        <div class="orbit"><div class="orbit-score">82<small>readiness</small></div></div>
+        <div class="signal-bars">
+          <div><span>Recovery</span><i style="--w:82%"></i><b>82</b></div>
+          <div><span>Plan fit</span><i style="--w:91%"></i><b>91</b></div>
+          <div><span>Friction</span><i style="--w:24%"></i><b>24</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="concept shell">
+      <div class="concept-copy">
+        <span class="section-no">01 / THE DIFFERENCE</span>
+        <h2>Not a plan generator.<br>A decision engine.</h2>
+      </div>
+      <div class="concept-grid">
+        <article><span>01</span><h3>Reads your constraints</h3><p>Sleep, stress, soreness, time, environment, and the exact equipment you own become planning signals.</p></article>
+        <article><span>02</span><h3>Runs counterfactuals</h3><p>Two gradient-boosting models score 24 different workload combinations for progress and follow-through.</p></article>
+        <article><span>03</span><h3>Explains the choice</h3><p>You see why the winning week was selected, what to do when readiness changes, and how to progress it.</p></article>
+      </div>
+    </section>
+
+    <section class="planner-wrap" id="planner">
+      <div class="shell planner-head">
+        <span class="section-no">02 / INPUT SIGNALS</span>
+        <h2>Give the model<br>your real week.</h2>
+        <p>No idealized routine. No required gym. Your available time and equipment are hard constraints.</p>
+      </div>
+      <form id="plan-form" class="shell form-grid">
+        <section class="form-card">
+          <div class="card-title"><b>01</b><h3>Body & direction</h3></div>
+          <label>First name <input name="name" value="Alex" maxlength="40" autocomplete="given-name"></label>
+          <div class="row three">
+            <label>Age <input name="age" type="number" min="18" max="75" value="29" required></label>
+            <label>Height (cm) <input name="height_cm" type="number" min="140" max="215" value="174" required></label>
+            <label>Weight (kg) <input name="weight_kg" type="number" min="40" max="180" value="76" step="0.1" required></label>
+          </div>
+          <label>Energy estimate option
+            <select name="sex"><option value="neutral">Neutral estimate</option><option value="female">Female equation</option><option value="male">Male equation</option></select>
+          </label>
+          <div class="row two">
+            <label>Primary goal <select name="goal"><option value="general_fitness">General fitness</option><option value="fat_loss">Fat loss</option><option value="muscle_gain">Muscle gain</option><option value="endurance">Endurance</option></select></label>
+            <label>Experience <select name="experience"><option value="beginner">Beginner</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-title"><b>02</b><h3>Reality check</h3></div>
+          <div class="row two">
+            <label>Training location <select name="location" id="location"><option value="home">Home</option><option value="gym">Gym</option><option value="hybrid" selected>Hybrid</option></select></label>
+            <label>Days / week <input name="days" type="number" min="2" max="6" value="4" required></label>
+          </div>
+          <label>Minutes per session <input name="minutes" type="range" min="20" max="90" value="45" step="5"><span class="range-value"><output id="minutes-output">45</output> min</span></label>
+          <div class="row three">
+            <label>Sleep (hours) <input name="sleep" type="number" min="4" max="10" step="0.1" value="7.2" required></label>
+            <label>Stress (1–5) <input name="stress" type="number" min="1" max="5" value="3" required></label>
+            <label>Soreness (1–5) <input name="soreness" type="number" min="1" max="5" value="2" required></label>
+          </div>
+          <label>Average daily steps <input name="steps" type="number" min="1000" max="25000" value="7500" step="500" required></label>
+        </section>
+
+        <section class="form-card wide">
+          <div class="card-title"><b>03</b><h3>Equipment inventory</h3><small>Select only what you can reliably use</small></div>
+          <div class="equipment-grid">
+            <label><input type="checkbox" name="equipment" value="mat" checked><span>Exercise mat</span></label>
+            <label><input type="checkbox" name="equipment" value="bands" checked><span>Resistance bands</span></label>
+            <label><input type="checkbox" name="equipment" value="dumbbells" checked><span>Dumbbells</span></label>
+            <label><input type="checkbox" name="equipment" value="kettlebell"><span>Kettlebell</span></label>
+            <label><input type="checkbox" name="equipment" value="pullup_bar"><span>Pull-up bar</span></label>
+            <label><input type="checkbox" name="equipment" value="bench"><span>Bench</span></label>
+            <label><input type="checkbox" name="equipment" value="barbell"><span>Barbell</span></label>
+            <label><input type="checkbox" name="equipment" value="squat_rack"><span>Squat rack</span></label>
+            <label><input type="checkbox" name="equipment" value="cable_machine"><span>Cable machine</span></label>
+            <label><input type="checkbox" name="equipment" value="treadmill"><span>Treadmill</span></label>
+            <label><input type="checkbox" name="equipment" value="stationary_bike"><span>Stationary bike</span></label>
+            <label><input type="checkbox" name="equipment" value="jump_rope"><span>Jump rope</span></label>
+          </div>
+        </section>
+
+        <section class="form-card wide nutrition-inputs">
+          <div class="card-title"><b>04</b><h3>Food system</h3></div>
+          <div class="row three">
+            <label>Eating style <select name="diet"><option value="omnivore">Omnivore</option><option value="mediterranean" selected>Mediterranean</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select></label>
+            <label>Meals / day <input name="meals" type="number" min="2" max="5" value="3"></label>
+            <label>Allergies / exclusions <input name="allergies" value="None" maxlength="140"></label>
+          </div>
+          <label class="confirm"><input name="adult_confirmation" type="checkbox" checked required><span>I am 18+ and have no known reason I cannot exercise safely. I understand this is educational, not medical care.</span></label>
+        </section>
+        <button class="generate" type="submit"><span>Run 24 counterfactual weeks</span><b>Generate my adaptive system ↗</b></button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="results" class="results shell" hidden aria-live="polite">
+      <div class="results-top">
+        <div><span class="section-no">03 / MODEL DECISION</span><h2><span id="result-name">Your</span> week,<br>intelligently shaped.</h2></div>
+        <button id="edit-plan" class="ghost">Edit inputs ↑</button>
+      </div>
+      <div class="decision-grid">
+        <article class="readiness-panel">
+          <span>Readiness signal</span>
+          <div class="result-ring"><strong id="readiness-value">—</strong><small>/100</small></div>
+          <h3 id="readiness-label">—</h3>
+          <p>Calculated from sleep, current stress, and soreness.</p>
+        </article>
+        <article class="decision-panel">
+          <div class="decision-title"><span>Selected from 24 scenarios</span><i>WINNER</i></div>
+          <div class="metric-row">
+            <div><strong id="adherence-value">—</strong><span>likely adherence</span></div>
+            <div><strong id="progress-value">—</strong><span>progress signal</span></div>
+            <div><strong id="intensity-value">—</strong><span>intensity index</span></div>
+          </div>
+          <ul id="reason-list" class="reason-list"></ul>
+        </article>
+      </div>
+
+      <div class="section-heading"><span class="section-no">04 / TRAINING MICROcycle</span><h2>Your executable week.</h2><p><span id="weekly-sets">—</span> working sets · <span id="cardio-minutes">—</span> cardio minutes</p></div>
+      <div id="sessions" class="sessions"></div>
+
+      <div class="section-heading nutrition-heading"><span class="section-no">05 / NUTRITION SYSTEM</span><h2>Fuel the selected workload.</h2></div>
+      <div class="nutrition-grid">
+        <article class="targets"><span>Daily planning range</span><strong id="energy-range">—</strong><small>estimated kcal</small><hr><strong id="protein-range">—</strong><small>grams protein</small></article>
+        <article class="meal-panel"><div class="meal-title"><h3 id="diet-name">Meal architecture</h3><small>examples, not rigid rules</small></div><div id="meal-list"></div></article>
+      </div>
+
+      <div class="adapt-grid">
+        <article><b>GREEN</b><h3>Progress</h3><p id="green-rule"></p></article>
+        <article><b>AMBER</b><h3>Auto-regulate</h3><p id="amber-rule"></p></article>
+        <article><b>RED</b><h3>Stop condition</h3><p id="red-rule"></p></article>
+      </div>
+      <p id="disclaimer" class="disclaimer"></p>
+    </section>
+  </main>
+
+  <footer class="shell"><div class="brand"><span>FORM</span><i>//</i>SHIFT</div><p>Build a week that can survive real life.</p><small>Educational wellness software · v1.0</small></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+
